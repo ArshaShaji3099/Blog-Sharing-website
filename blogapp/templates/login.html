@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login to Aetheria</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define the CSS keyframes for the dramatic color movement */
+        @keyframes color-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Apply the fast-moving, mixed-color gradient background to the body */
+        body {
+            /* Using a mix of deep navy, violet, indigo, and teal for a vibrant, moving background */
+            background: linear-gradient(-45deg, #1a1f33, #3a1f47, #1f425c, #332a4d, #1a1f33);
+            background-size: 600% 600%;
+            /* Increased size for a bigger, smoother sweep of colors */
+            animation: color-shift 15s ease infinite;
+            /* Faster animation for more noticeable motion */
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Form Container: Dark Card with Enhanced Hover Effect (remains sleek) -->
+    <form method="POST" class="w-full max-w-sm p-8 bg-gray-800 rounded-xl shadow-2xl 
+               transition-all duration-300 ease-in-out border border-gray-700 
+               hover:shadow-[0_0_50px_rgba(99,102,241,0.9)] hover:border-indigo-500 
+               transform hover:scale-[1.01] hover:-translate-y-0.5 relative z-10">
+
+        {% csrf_token %}
+
+        <!-- Title -->
+        <h3 class="text-4xl font-extrabold text-center mb-8 text-white">
+            <span class="text-indigo-400">LOGIN</span>
+        </h3>
+
+        <!-- Error Messages (Placeholder for Django messages) -->
+        {% if messages %}
+        <div class="mb-4 p-3 bg-red-800 text-white rounded-lg text-sm">
+            {% for message in messages %}
+            <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Username Field -->
+        <div class="mb-5">
+            <label for="username" class="block text-sm font-semibold text-gray-300 mb-2">Username:</label>
+            <input id="username" type="text" name="username" placeholder="Enter your username" required class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white placeholder-gray-500 
+                       focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+        </div>
+
+        <!-- Password Field -->
+        <div class="mb-6">
+            <label for="password" class="block text-sm font-semibold text-gray-300 mb-2">Password:</label>
+            <input id="password" type="password" name="password" placeholder="Enter your password" required class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white placeholder-gray-500 
+                       focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+        </div>
+
+        <!-- Forgot Password Link -->
+        <div class="text-right mb-6">
+            <a href="{% url 'forgot_password' %}"
+                class="text-sm font-medium text-indigo-400 hover:text-indigo-200 transition duration-150 hover:underline">
+                Forgot Password?
+            </a>
+        </div>
+
+        <!-- Login Button: Strong Hover Effect -->
+        <button type="submit"
+            class="w-full py-3 bg-indigo-600 text-white text-lg font-bold rounded-full 
+                   transition-all duration-200 
+                   hover:bg-indigo-700 
+                   transform hover:scale-105 
+                   shadow-xl shadow-indigo-500/50 
+                   focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-800">
+            Login
+        </button>
+
+        <!-- Register Link -->
+        <p class="text-center text-gray-400 mt-6 text-sm">Don't have an account?
+            <a href="{% url 'register' %}"
+                class="font-semibold text-indigo-400 hover:text-indigo-200 transition duration-150 hover:underline">
+                Register here
+            </a>
+        </p>
+
+    </form>
+
+</body>
+
+</html>

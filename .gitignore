@@ -1,0 +1,19 @@
+# Ignore environment & secret files
+.env
+
+# Ignore compiled Python files
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore media uploads (optional)
+media/
+
+# Ignore virtual environment folders
+venv/
+env/
+
+# Ignore system/editor files
+.DS_Store
+.idea/
+.vscode/

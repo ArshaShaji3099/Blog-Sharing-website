@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Comment</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Custom styles for the textarea to ensure it looks good in dark mode */
+        textarea {
+            /* Full width, padding, and dark background/border */
+            width: 100%;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #374151;
+            /* Gray-700 border */
+            background-color: #1f2937;
+            /* Gray-800 background */
+            color: #f3f4f6;
+            /* Text-gray-100 color */
+            resize: vertical;
+            min-height: 150px;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            /* Focus ring */
+            outline: none;
+            border-color: #4f46e5;
+            /* Indigo-600 focus ring */
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.5);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-gray-100 min-h-screen flex items-start justify-center p-6">
+
+    <div class="w-full max-w-xl bg-gray-800 p-8 sm:p-10 rounded-xl shadow-2xl">
+
+        <!-- Header -->
+        <h1 class="text-3xl font-extrabold text-white mb-6 border-b border-gray-700 pb-3">
+            ✏️ Edit Comment
+        </h1>
+
+        <!-- Edit Form -->
+        <form method="POST" action="{% url 'edit_comment' comment.id %}">
+            {% csrf_token %}
+
+            <label for="comment-text-area" class="sr-only">Comment Text</label>
+            <!-- Textarea retains Django value and uses custom dark-mode styling -->
+            <textarea id="comment-text-area" name="text" rows="6" required>{{ comment.text }}</textarea>
+
+            <div class="mt-6 flex space-x-4">
+                <!-- Save Changes Button (Success color - Green/Indigo) -->
+                <button type="submit"
+                    class="flex-1 px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition duration-200 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 inline-block" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    Save Changes
+                </button>
+
+                <!-- Cancel Button (Secondary color - Gray) -->
+                <a href="{% url 'view_blog' comment.blog.id %}"
+                    class="flex-1 text-center px-6 py-3 border border-gray-600 text-gray-300 font-semibold rounded-lg shadow-md hover:bg-gray-700 transition duration-200 focus:outline-none focus:ring-4 focus:ring-gray-600 focus:ring-opacity-50">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>

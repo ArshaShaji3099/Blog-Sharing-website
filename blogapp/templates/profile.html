@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define Inter as the default font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-lg">
+        <h2 class="text-4xl font-extrabold text-white mb-8 text-center flex items-center justify-center space-x-3">
+            <!-- Icon for the title -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                class="text-indigo-400">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Your Profile</span>
+        </h2>
+
+        {% if user_profile %}
+        <!-- Profile Card -->
+        <div class="bg-gray-800 rounded-2xl shadow-xl shadow-indigo-500/10 p-8 border border-gray-700">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start space-y-6 sm:space-y-0 sm:space-x-8">
+
+<!-- Profile Picture Section -->
+<div class="flex-shrink-0 relative">
+    {% if user.userprofile.profile_picture %}
+    <img src="{{ user.userprofile.profile_picture.url }}" alt="Profile Picture"
+        class="rounded-full w-32 h-32 object-cover border-4 border-indigo-400 shadow-lg">
+    {% else %}
+    <div
+        class="rounded-full w-32 h-32 flex items-center justify-center bg-gray-700 border-4 border-indigo-400 shadow-lg">
+        <!-- Default User SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+            class="text-gray-400">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+        </svg>
+    </div>
+    {% endif %}
+</div>
+
+                <!-- User Details Section -->
+                <div class="flex-grow text-center sm:text-left">
+                    <h4 class="text-3xl font-bold text-white mb-1">{{ user.username }}</h4>
+                    <p class="text-lg text-gray-300 mb-4">
+                        <span class="font-semibold text-gray-200">Email:</span> {{ user.email }}
+                    </p>
+
+                    <div class="mb-4">
+                        <p class="text-lg text-gray-300">
+                            <span class="font-semibold text-gray-200">Contact:</span> {{ user_profile.contact_number }}
+                        </p>
+                    </div>
+
+                    <!-- Edit Button -->
+                    <a href="{% url 'edit_profile' %}"
+                        class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-sm font-medium rounded-full shadow-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 transform hover:scale-105 ring-offset-gray-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                        Edit Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <!-- Profile Not Found Alert (Dark Theme) -->
+        <div class="p-4 bg-red-900 border border-red-700 text-red-200 rounded-lg shadow-md" role="alert">
+            <p class="font-bold">Profile Missing</p>
+            <p class="text-sm">User profile not found. Please navigate to the edit page to complete your profile
+                details.</p>
+            <a href="{% url 'edit_profile' %}"
+                class="mt-2 inline-block text-sm font-semibold text-red-400 hover:text-red-100 transition duration-150 underline">Go
+                to Edit Profile</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

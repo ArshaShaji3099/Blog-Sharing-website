@@ -1,0 +1,156 @@
+{% load static %}
+{% load humanize %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ blog.title }}</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Custom styles for the dark theme to ensure pre-line formatting works and smooth scrolling */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Style for pre-line content in the blog body */
+        #blog-content {
+            white-space: pre-line;
+            line-height: 1.75;
+        }
+
+        /* Custom styling for the textarea in the comment form */
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #374151;
+            /* Gray-700 border */
+            background-color: #1f2937;
+            /* Gray-800 background */
+            color: #f3f4f6;
+            /* Text-gray-100 color */
+            resize: vertical;
+            min-height: 150px;
+            margin-bottom: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+            /* Indigo-600 focus ring */
+        }
+
+        /* Ensure placeholders are visible in the dark theme */
+        ::placeholder {
+            color: #9ca3af;
+            /* Gray-400 placeholder text */
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-4xl">
+
+        <!-- Back Button -->
+        <div class="mb-6">
+            <a href="{% url 'blog_list' %}"
+                class="inline-flex items-center text-indigo-400 hover:text-indigo-300 transition duration-200 font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Blog List
+            </a>
+        </div>
+
+        <!-- Blog Content Container (Card) -->
+        <article
+            class="bg-gray-800 rounded-xl shadow-2xl overflow-hidden mb-8 transform transition duration-500 hover:shadow-indigo-500/30">
+            {% if blog.image %}
+            <!-- Using full width and specific height for object-cover -->
+            <img src="{{ blog.image.url }}" class="w-full max-h-96 object-cover" alt="Blog Image">
+            {% endif %}
+            <div class="p-6 sm:p-8">
+                <!-- Blog Title -->
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-2 leading-tight">
+                    {{ blog.title }}
+                </h1>
+
+                <!-- Metadata -->
+                <p class="text-gray-400 mb-6 text-sm">
+                    By <strong class="text-indigo-400">{{ blog.author.username }}</strong> • {{ blog.created_at|date:"F d, Y" }}
+                </p>
+                <hr class="border-gray-700 mb-6">
+
+                <!-- Blog Content -->
+                <!-- ID blog-content is needed for custom CSS white-space: pre-line -->
+                <p id="blog-content" class="text-gray-300 text-base">
+                    {{ blog.content }}
+                </p>
+            </div>
+        </article>
+
+        <!-- Comment Section -->
+        <section class="bg-gray-800 rounded-xl shadow-xl p-6 sm:p-8 mb-8">
+            <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+                <span class="mr-2">💬</span> Comments ({{ comments.count }})
+            </h2>
+            <hr class="border-gray-700 mb-6">
+
+            <!-- Comment List -->
+            {% if comments %}
+            {% for comment in comments %}
+            <div
+                class="bg-gray-700 p-4 rounded-lg mb-4 border-l-4 border-indigo-500 transition duration-300 hover:bg-gray-700/70">
+                <p class="mb-1 text-sm">
+                    <span class="font-bold text-indigo-400 comment-author">{{ comment.author.username }}</span>
+                    <!-- naturaltime filter retained -->
+                    <span class="text-gray-400 ml-2 comment-time">• {{ comment.created_at|naturaltime }}</span>
+                </p>
+                <p class="text-gray-300">{{ comment.text }}</p>
+
+                {% if comment.author == request.user %}
+                <div class="mt-2 text-xs">
+                    <a href="{% url 'edit_comment' comment.id %}"
+                        class="text-yellow-400 hover:text-yellow-300 mr-3 transition">Edit</a>
+                    <a href="{% url 'delete_comment' comment.id %}"
+                        class="text-red-400 hover:text-red-300 transition">Delete</a>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            {% else %}
+            <p class="text-gray-400 italic">No comments yet. Be the first to comment!</p>
+            {% endif %}
+        </section>
+
+        <!-- Add Comment Form -->
+        <section class="bg-gray-800 rounded-xl shadow-xl p-6 sm:p-8">
+            <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+                <span class="mr-2">✍️</span> Add a Comment
+            </h2>
+            <form method="POST" action="{% url 'add_comment' blog.id %}">
+                {% csrf_token %}
+                <label for="comment-text-area" class="sr-only">Comment Text</label>
+                <!-- Custom styling for textarea is handled by the <style> block -->
+                <textarea id="comment-text-area" name="text" placeholder="Write your insightful comment here..."
+                    required></textarea>
+
+                <button type="submit"
+                    class="w-full sm:w-auto px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 transition duration-300">
+                    Post Comment
+                </button>
+            </form>
+
+        </section>
+
+    </div>
+</body>
+
+</html>

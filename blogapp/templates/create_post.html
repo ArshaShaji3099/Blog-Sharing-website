@@ -1,0 +1,129 @@
+{% load static %}
+{% load widget_tweaks %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Blog - Aetheria</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #1a1a1a, #3a3a6a);
+            color: #fff;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 60px auto;
+            background: #222;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            text-align: center;
+            color: #7f9cf5;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ccc;
+        }
+
+        input[type="text"],
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            border: 1px solid #555;
+            background-color: #333;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #7f9cf5;
+            box-shadow: 0 0 5px #7f9cf5;
+        }
+
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-cancel {
+            background-color: #666;
+            color: #fff;
+        }
+
+        .btn-cancel:hover {
+            background-color: #777;
+        }
+
+        .btn-submit {
+            background-color: #4a63e7;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .btn-submit:hover {
+            background-color: #6c7ff2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Create a New Blog Post</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Title Field -->
+            <label for="id_title">Title</label>
+            {{ form.title|add_class:"input-field" }}
+
+            <!-- Content Field -->
+            <label for="id_content">Content</label>
+            {{ form.content|add_class:"input-field" }}
+
+            <!-- Image Upload -->
+            <label for="id_image">Upload Image</label>
+            {{ form.image|add_class:"input-field" }}
+
+            <!-- Buttons -->
+            <div class="form-buttons">
+                <a href="{% url 'home' %}" class="btn btn-cancel">Cancel</a>
+                <button type="submit" class="btn btn-submit">Publish</button>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Blog Post</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-bg': '#0F172A',
+                        'secondary-bg': '#1E293B',
+                        'accent': '#6366F1',
+                        'accent-dark': '#4F46E5',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS to style Django's form output ({{ form.as_p }}) -->
+    <style>
+        .form-content p {
+            margin-bottom: 1.5rem;
+            /* Equivalent to mb-6 */
+        }
+
+        .form-content label {
+            display: block;
+            font-weight: 600;
+            color: #94A3B8;
+            /* Light gray label text */
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            /* text-sm */
+        }
+
+        /* Styling for all standard form inputs and textareas */
+        .form-content input[type="text"],
+        .form-content input[type="number"],
+        .form-content input[type="email"],
+        .form-content input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+        .form-content select,
+        .form-content textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background-color: #334155;
+            border: 1px solid #475569;
+            color: #E2E8F0;
+            transition: all 0.2s;
+            appearance: none;
+            /* For selects */
+        }
+
+        /* Styling for file input, which is harder to style consistently */
+        .form-content input[type="file"] {
+            padding: 0.75rem 0.5rem;
+            /* Adjusted for better appearance */
+        }
+
+        .form-content input:focus,
+        .form-content select:focus,
+        .form-content textarea:focus {
+            outline: none;
+            border-color: #6366F1;
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+            background-color: #1E293B;
+            /* Slightly darker on focus */
+        }
+
+        .form-content textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+    </style>
+</head>
+
+<body class="bg-primary-bg min-h-screen flex items-center justify-center p-4 font-sans text-gray-100">
+
+    <!-- Form Container Card -->
+    <div class="w-full max-w-3xl p-8 lg:p-10 bg-secondary-bg rounded-xl shadow-2xl border border-gray-700">
+
+        <!-- Title -->
+        <h2 class="text-4xl font-bold mb-8 text-center text-indigo-400 border-b pb-4 border-gray-700">
+            📝 Edit Blog Post
+        </h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Wrapper for Django form fields to apply custom CSS styling -->
+            <div class="form-content space-y-6">
+                {{ form.as_p }}
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-10 flex flex-col sm:flex-row justify-end space-y-4 sm:space-y-0 sm:space-x-4">
+
+                <!-- Save Changes Button (Primary Action) -->
+                <button type="submit"
+                    class="order-1 sm:order-2 py-3 px-8 bg-accent text-white font-semibold rounded-lg shadow-md hover:bg-accent-dark 
+                           transition duration-200 transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50">
+                    Save Changes
+                </button>
+
+                <!-- Cancel Button (Secondary Action) -->
+                <a href="{% url 'blog_list' %}"
+                    class="order-2 sm:order-1 py-3 px-8 text-center bg-gray-600 text-gray-200 font-semibold rounded-lg shadow-md 
+                           hover:bg-gray-700 transition duration-200 focus:outline-none focus:ring-4 focus:ring-gray-500 focus:ring-opacity-50">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>
